@@ -54,10 +54,10 @@ const App = () => {
             SBTI - SILI BTI
           </span>
           <h1 className="text-5xl font-black tracking-tight text-gray-900 mb-4">
-            MBTI已经过时，<br/><span className="text-emerald-600">SBTI来了。</span>
+            你的灵魂，<br/><span className="text-emerald-600">到底有多离谱？</span>
           </h1>
           <p className="text-gray-500 text-lg">
-            全网最离谱的人格测试，建议在神智不清时服用。
+            SBTI：全网最毒舌的人格判决书。<br/>在这里，没有性格，只有“罪名”。
           </p>
         </motion.div>
 
@@ -65,7 +65,7 @@ const App = () => {
           onClick={startTest}
           className="px-8 py-4 bg-emerald-600 text-white rounded-2xl font-bold text-xl shadow-xl shadow-emerald-200 hover:bg-emerald-700 transition-all active:scale-95"
         >
-          立即开始测试
+          接受灵魂审判
         </button>
 
         <div className="flex flex-col text-sm text-gray-400 space-y-1">
@@ -104,7 +104,7 @@ const App = () => {
                   {idx + 1}
                 </span>
                 <span className="text-xs text-gray-400 uppercase tracking-widest">
-                  {q.special ? '补充题' : '人性考验'}
+                  {q.special ? '隐藏关卡' : '灵魂拷问'}
                 </span>
               </div>
               <h2 className="text-xl font-medium leading-relaxed text-gray-800">
@@ -137,14 +137,17 @@ const App = () => {
         <div className="pt-12 pb-24 flex flex-col items-center space-y-4">
           <button
             disabled={!isComplete}
-            onClick={() => setScreen('result')}
+            onClick={() => {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              setScreen('result');
+            }}
             className={`w-full py-5 rounded-2xl font-bold text-xl transition-all shadow-lg ${
               isComplete 
                 ? 'bg-emerald-600 text-white shadow-emerald-200 hover:bg-emerald-700' 
                 : 'bg-gray-100 text-gray-400 cursor-not-allowed'
             }`}
           >
-            {isComplete ? '提交并查看判决' : '请先完成所有题目'}
+            {isComplete ? '查看我的罪名' : '请先交代完所有问题'}
           </button>
           <button 
             onClick={() => setScreen('intro')}
@@ -166,16 +169,36 @@ const App = () => {
              <Beer className="w-32 h-32"/>
           </div>
 
-          <div className="space-y-4">
-            <span className="text-xs font-bold text-emerald-600 tracking-widest uppercase">{modeKicker}</span>
-            <h1 className="text-6xl font-black text-gray-900">
-              {finalType.code}
-              <span className="text-3xl font-normal text-gray-400 ml-3">({finalType.cn})</span>
-            </h1>
-            <div className="inline-flex items-center px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-bold border border-emerald-100">
-              {badge}
+          <div className="flex flex-col md:flex-row gap-8 items-start">
+            <div className="flex-1 space-y-4">
+              <span className="text-xs font-bold text-emerald-600 tracking-widest uppercase">{modeKicker}</span>
+              <h1 className="text-6xl font-black text-gray-900">
+                {finalType.code}
+                <span className="text-3xl font-normal text-gray-400 ml-3">({finalType.cn})</span>
+              </h1>
+              <div className="inline-flex items-center px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-bold border border-emerald-100">
+                {badge}
+              </div>
+              <p className="text-gray-400 text-sm italic">{sub}</p>
             </div>
-            <p className="text-gray-400 text-sm italic">{sub}</p>
+            
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="w-full md:w-48 aspect-square bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 flex-shrink-0"
+            >
+              <img 
+                src={`/image/${finalType.code}.png`} 
+                alt={finalType.cn}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  // Fallback for .jpg extensions like Dior-s.jpg or JOKE-R.jpg
+                  if (e.target.src.endsWith('.png')) {
+                    e.target.src = e.target.src.replace('.png', '.jpg');
+                  }
+                }}
+              />
+            </motion.div>
           </div>
 
           <div className="p-6 bg-gray-50 rounded-2xl border border-gray-100">
