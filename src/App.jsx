@@ -1,9 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { questions, specialQuestions, dimensionMeta } from './data/questions';
-import { dimensionOrder, DIM_EXPLANATIONS } from './data/types';
+import { questions, specialQuestions } from './data/questions';
+import { dimensionOrder, DIM_EXPLANATIONS, dimensionMeta } from './data/types';
 import { computeResult } from './utils/scoring';
-import { CheckCircle2, ChevronLeft, RotateCcw, Beer, Trash2, Github } from 'lucide-react';
+import { CheckCircle2, ChevronLeft, RotateCcw, Beer, Trash2 } from 'lucide-react';
 
 const ProgressBar = ({ current, total }) => (
   <div className="w-full bg-emerald-100 h-2 rounded-full overflow-hidden">
@@ -71,9 +71,9 @@ const App = () => {
         <div className="flex flex-col text-sm text-gray-400 space-y-1">
           <p>原作者：B站@蛆肉儿串儿</p>
           <div className="flex items-center justify-center space-x-4 pt-4">
-            <a href="https://github.com/Meltemi-Q/sbti-test" className="flex items-center hover:text-gray-600">
-              <Github className="w-4 h-4 mr-1"/> Source
-            </a>
+            <span className="flex items-center hover:text-gray-600">
+              Source
+            </span>
           </div>
         </div>
       </div>
